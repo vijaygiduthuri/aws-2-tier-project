@@ -14,7 +14,7 @@ pipeline {
             steps {
                 git branch: 'main',
                     credentialsId: 'github-cred',
-                    url: 'https://github.com/vijaygiduthuri/aws-2-tier-project.git'
+                    url: 'https://github.com/NandiSRN/aws-2-tier-project.git'
             }
         }
 
@@ -32,7 +32,7 @@ pipeline {
                             export AWS_SECRET_ACCESS_KEY=$AWS_SECRET_ACCESS_KEY
                             export AWS_DEFAULT_REGION=us-east-1
 
-                            terraform init
+                            terraform init -reconfigure
                             terraform plan
                             terraform apply --auto-approve
                         '''
